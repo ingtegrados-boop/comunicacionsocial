@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camila A. Limas Acuña | Comunicadora Social</title>
+    <style>
+        :root {
+            --primary: #1a2a6c;    /* Azul profundo profesional */
+            --accent: #b21f1f;     /* Rojo sutil para impacto */
+            --text: #2d3436;
+            --light: #fdfaf5;      /* Blanco hueso / Crema suave */
+            --bg-alt: #f1ede6;     /* Arena suave para contraste */
+            --white: #ffffff;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.8;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navegación --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 30px; 
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { 
+            color: var(--accent); 
+        }
+
+        /* --- Hero Section con Nueva Imagen --- */
+        header {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Se utiliza una imagen de escritorio de periodismo minimalista con un overlay azulado */
+            background: linear-gradient(rgba(26, 42, 108, 0.8), rgba(26, 42, 108, 0.6)), 
+                        url('https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax sutil */
+            color: white;
+            padding: 0 20px;
+        }
+
+        header h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 10px; 
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header blockquote { 
+            font-style: italic; 
+            font-size: 1.5rem; 
+            max-width: 700px; 
+            margin: 20px 0; 
+            font-weight: 300;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 15px 0;
+        }
+
+        .slogan { 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            font-size: 0.9rem; 
+            color: rgba(255,255,255,0.9); 
+        }
+
+        /* --- Secciones Generales --- */
+        section { 
+            padding: 100px 15%; 
+        }
+
+        .section-title { 
+            font-size: 2.5rem; 
+            margin-bottom: 40px; 
+            color: var(--primary); 
+            border-left: 5px solid var(--accent); 
+            padding-left: 20px; 
+        }
+
+        /* --- Sobre Mí & Enfoque --- */
+        #sobre-mi { background-color: var(--light); }
+        #enfoque { background-color: var(--white); }
+
+        .grid-info { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 50px; 
+        }
+
+        .highlight-box { 
+            background: var(--bg-alt); 
+            padding: 40px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .pillar { 
+            margin-bottom: 25px; 
+            font-size: 1.1rem;
+        }
+
+        .pillar span { 
+            font-weight: bold; 
+            color: var(--accent); 
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .purpose-box {
+            margin-top: 40px; 
+            padding: 30px; 
+            border-radius: 8px;
+            background: var(--light);
+            border: 1px solid var(--bg-alt);
+        }
+
+        /* --- Portafolio --- */
+        .portfolio { 
+            background: var(--bg-alt); 
+        }
+
+        .cronica-card {
+            background: var(--white);
+            padding: 45px;
+            margin-bottom: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border-top: 6px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .cronica-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .cronica-card h3 { 
+            color: var(--primary); 
+            margin-bottom: 15px; 
+            font-size: 1.8rem; 
+        }
+
+        .excerpt { 
+            color: #555; 
+            font-style: italic; 
+            margin-bottom: 20px; 
+            border-bottom: 1px dashed #ddd; 
+            padding-bottom: 15px; 
+        }
+        
+        .full-text { 
+            display: none; 
+            margin-top: 20px; 
+            padding: 25px; 
+            background: var(--light); 
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .read-more-btn {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .read-more-btn:hover { 
+            background: var(--primary); 
+            color: white; 
+        }
+
+        /* --- Contacto --- */
+        .contact-box { 
+            text-align: center; 
+            background: var(--primary); 
+            color: white; 
+            padding: 100px 20px; 
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-weight: 300;
+        }
+
+        .contact-box a { 
+            color: var(--white); 
+            font-size: 1.8rem; 
+            text-decoration: none; 
+            border-bottom: 2px solid var(--accent);
+            transition: 0.3s;
+        }
+
+        .contact-box a:hover { 
+            color: var(--accent); 
+        }
+
+        footer { 
+            background: var(--white); 
+            text-align: center; 
+            padding: 40px; 
+            font-size: 0.85rem; 
+            color: #777; 
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            .grid-info { grid-template-columns: 1fr; }
+            header h1 { font-size: 2.5rem; }
+            section { padding: 60px 8%; }
+            nav { padding: 15px 5%; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Camila A. Limas</div>
+        <ul>
+            <li><a href="#sobre-mi">Perfil</a></li>
+            <li><a href="#enfoque">Enfoque</a></li>
+            <li><a href="#portafolio">Portafolio</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <h1>Camila A. Limas Acuña</h1>
+        <blockquote>“Las historias bien contadas pueden transformar realidades.”</blockquote>
+        <p class="slogan">Historias que informan. Voces que importan.</p>
+    </header>
+
+    <section id="sobre-mi">
+        <h2 class="section-title">Sobre mí</h2>
+        <div class="grid-info">
+            <div>
+                <p style="margin-bottom: 20px;">No creo en la comunicación superficial. Creo en las historias que se construyen con respeto, profundidad y estrategia.</p>
+                <p>Soy <strong>Comunicadora Social y Periodista</strong> con una mirada enfocada en la narrativa humana, especialmente en temas sensibles como la <strong>salud mental</strong>. Entiendo que comunicar sobre lo que duele requiere preparación, empatía y responsabilidad.</p>
+            </div>
+            <div class="highlight-box">
+                <p>Mi perfil combina pensamiento estratégico, dominio del inglés y capacidad de respuesta en contextos de alta exigencia. La presión no me desestabiliza; me estructura. Los escenarios multiculturales no me intimidan; me enriquecen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="enfoque">
+        <h2 class="section-title">Mi Enfoque</h2>
+        <div class="pillar"><span>1. Estrategia</span> Cada mensaje tiene un objetivo claro y medible. No hay palabra al azar.</div>
+        <div class="pillar"><span>2. Humanidad</span> Cada historia carga con una responsabilidad ética y social. El respeto es la base.</div>
+        <div class="pillar"><span>3. Impacto</span> Cada narrativa tiene el poder de transformar percepción y realidad en la audiencia.</div>
+        
+        <div class="purpose-box">
+            <strong>Mi Propósito:</strong> Consolidar mi marca personal, exhibir mi narrativa y conectar con proyectos que valoren la comunicación ética y bilingüe.
+        </div>
+    </section>
+
+    <section id="portafolio" class="portfolio">
+        <h2 class="section-title">Portafolio Narrativo</h2>
+        
+        <div class="cronica-card">
+            <h3>La hija del conde Drácula</h3>
+            <p class="excerpt">"Quizás no sea una insigne mortal, pero sé que muchos deben conocer la afamada historia de mi padre..."</p>
+            <button class="read-more-btn" onclick="toggleText('text1')">Leer Crónica</button>
+            <div id="text1" class="full-text">
+                <p>Su heredera: lady Camile. Ella es una mujer fuerte, decidida. Capaz de tomar decisiones difíciles y defender sus intereses, incluso si eso significa ir en contra de su padre. Con solo 22 años, es poderosa e inteligente, una mezcla de delicadeza emocional y una voluntad inquebrantable que no teme usar para lograr sus objetivos.</p>
+            </div>
+        </div>
+
+        <div class="cronica-card">
+            <h3>5 min antes del hecho</h3>
+            <p class="excerpt">"Tras una cara plácida, muy conformista... estaba Tabata tumbada en el piso..."</p>
+            <button class="read-more-btn" onclick="toggleText('text2')">Leer Crónica</button>
+            <div id="text2" class="full-text">
+                <p>La cabeza llena de voces atormentadas reincidiendo en el "ya basta". En un acto de decisión absoluta frente al sufrimiento, busca el alivio final. Una jeringa, el aire, y el colapso. Un relato crudo sobre los límites de la resistencia humana y el dolor silencioso que termina en tragedia apenas cinco minutos antes de ser descubierto.</p>
+            </div>
+        </div>
+
+        <div class="cronica-card">
+            <h3>Vuelo 272: Un viaje a la oscuridad</h3>
+            <p class="excerpt">"El rugido de los motores siempre había sido mi sinfonía favorita... Pero los sueños pueden estrellarse."</p>
+            <button class="read-more-btn" onclick="toggleText('text3')">Leer Crónica</button>
+            <div id="text3" class="full-text">
+                <p>Soy la capitana Camila Limas. Tras un secuestro aéreo y una bala perdida, perdí la vista pero no la visión. Dejé de ser la heroína del cielo para encontrar un nuevo horizonte en la oscuridad. A través de la música, el piano y el amor incondicional de mis hijos Martín y Sofía, aprendí que la fuerza del espíritu humano no necesita de la luz para brillar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-box" id="contacto">
+        <h2>“Diseño mensajes con intención para transformar realidades.”</h2>
+        <p style="margin-bottom: 40px; opacity: 0.9; font-weight: 300; letter-spacing: 1px;"></p>
+        <a href="mailto:Mila.limas333@gmail.com">Mila.limas333@gmail.com</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Camila A. Limas Acuña | Comunicación Estratégica & Periodismo Humano</p>
+    </footer>
+
+    <script>
+        function toggleText(id) {
+            const text = document.getElementById(id);
+            const btn = text.previousElementSibling;
+            
+            if (text.style.display === "block") {
+                text.style.display = "none";
+                btn.innerText = "Leer Crónica";
+            } else {
+                text.style.display = "block";
+                btn.innerText = "Cerrar Lectura";
+            }
+        }
+    </script>
+</body>
+</html>
